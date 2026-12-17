@@ -1,0 +1,37 @@
+#practice{color:white;background:#5c4ee2;border-color:#5c4ee2}#practice:hover{background:#483bc9}
+dialog.practiceModal{width:min(95vw,630px);max-height:92dvh;padding-top:0;overflow:auto;scrollbar-width:thin}
+.practiceModal .dialoghead{position:sticky;top:0;z-index:2;background:white;padding:19px 0 12px;margin:0}
+#aiTarget{padding:17px 20px 14px;border-radius:16px;color:white;background:radial-gradient(ellipse farthest-corner at 110% 120%,#5041a4,transparent 72%),linear-gradient(120deg,#151730,#222343)}
+.aiKicker,.wordTop,.micRow,.aiSummary,.privacy,.aiButtons,.aiSample,.install>b{display:flex;align-items:center;gap:10px}
+.aiKicker,.wordTop,.aiSample{justify-content:space-between}
+.aiKicker{font-size:12px;color:#c7c4f6;font-weight:650}
+.aiText,.aiRead{overflow-wrap:anywhere}.aiText{font-size:21px;line-height:1.45;font-weight:750;letter-spacing:-.35px;margin:12px 0 6px}.aiRead{font-size:16px;color:#cac6ff;font-weight:650}
+#aiTarget button{padding:6px 9px;font-size:12px;background:#ffffff16;color:white}
+.aiSample{margin-top:14px}.aiSample .ic{height:16px;width:16px}
+#aiActions{margin:18px 0 10px}#aiActions .hint{margin:10px 0 0}
+.aiButtons{flex-wrap:wrap;gap:7px}.aiButtons button{font-size:13px;min-height:41px}.aiButtons .primary{padding:11px 17px}
+#aiMic,#grade{flex:1}
+.aiProgress{font-size:13px;color:#534ab8;padding:8px 0}
+.aiProgress progress,.micRow progress{accent-color:var(--accent);width:100%;height:10px;display:block;margin-top:9px}
+.micRow{gap:13px;padding:7px 0 17px;color:#bf364c;font-size:13px}
+.micRow i{width:9px;height:9px;display:inline-block;border-radius:50%;background:#ec4865;margin-right:5px}.micRow progress{margin:0;flex:1;min-width:10px;accent-color:#dd4262}
+.privacy{margin-top:16px;gap:7px;color:#666d82;font-size:12px}
+.privacy .ic{color:#18856e;width:16px;flex:none}.aiError{border-radius:10px;background:#fff3ef;color:#a3382a;font-size:13px;margin-bottom:12px;padding:12px}
+.install{padding:16px;background:#f6f7fc;border-radius:13px;border:1px solid var(--line)}
+.install p{margin:8px 0 14px;font-size:13px}.install>b{gap:7px}
+.ok{--ink:#08785d;--wash:#e5f7f0;--fill:#19ac88}.warn{--ink:#9b500c;--wash:#fff1d9;--fill:#ed8b36}.low{--ink:#b63049;--wash:#ffeaef;--fill:#de4765}
+.aiSummary{gap:17px;border-top:1px solid var(--line);padding:16px 0 13px;margin-top:15px;line-height:1.65}
+.aiSummary b{font-size:18px;letter-spacing:-.45px}
+.gauge{border-radius:50%;width:82px;height:82px;background:radial-gradient(closest-side,white 82%,transparent 84%),conic-gradient(var(--fill) var(--score),#eceef5 0);display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--ink);line-height:1.1;flex:none}
+.gauge strong{font-size:27px;font-weight:800;letter-spacing:-1px}
+.gauge small{font-size:11px;font-weight:700}
+#wordChips{display:flex;flex-wrap:wrap;gap:6px}
+#wordChips button,.wordTop span{background:var(--wash);color:var(--ink);border-radius:8px;font-size:13px;padding:7px 10px;overflow-wrap:anywhere}
+#wordChips .chosen{box-shadow:inset 0 0 0 1.6px currentColor}
+#aiReport h3{margin:17px 0 10px;font-size:15px}
+.wordItem{border:1px solid #dfe2ef;border-radius:13px;margin:9px 0;padding:14px}
+.wordTop strong{font-size:18px;overflow-wrap:anywhere}.wordTop span{font-size:11px;font-weight:750;flex:none}
+.wordRead{font-weight:750;font-size:16px;color:#5b4ad7;margin-top:4px;overflow-wrap:anywhere}.wordRead span{font:14px "Segoe UI",sans-serif;color:#737990;margin-left:6px}
+.wordItem p{margin:6px 0 10px;font-size:13px}.wordItem button{font-size:12px;padding:7px 10px;min-height:34px}.wordItem .ic{width:17px;height:17px}
+.aiNote{color:#666d82;font-size:12px;line-height:1.6;margin-top:10px}#nextPractice{width:100%;margin-top:6px}
+@media(max-width:550px){dialog.practiceModal{padding:0 14px 14px}.aiText{font-size:18px}.aiRead{font-size:15px}#aiTarget{padding:13px 14px}.practiceModal .dialoghead{padding-top:12px}.aiButtons button{font-size:12px;padding:8px}.aiButtons{gap:5px}.wordItem{padding:10px}.wordItem button{gap:4px;padding:7px;font-size:11px}#aiActions .primary{padding:10px 12px}.wordTop span{font-size:10px}.aiSummary{gap:13px}.gauge{width:72px;height:72px}.aiSummary b{font-size:17px}}

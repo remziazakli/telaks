@@ -14,5 +14,9 @@
   "manrope": [
     "https://registry.npmjs.org/@fontsource-variable/manrope/-/manrope-5.3.2.tgz",
     "8f96e43c825f7427702db7aac539fefde096100e4c6030b8ee7413408e7939a5d3e897e38de1d9a52905a55b045476990bd0d4eb74484d69f0d140e8ae8eab6b"
+  ],
+  "ort": [
+    "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz",
+    "e46787f9b590f87c4cd74cfb7ab1a5b16aabcabc0c6d2be6ff5b6422c2934f8f20d1f235f555d5542e37e6de2ded5b0f75241e4bb366b993d7ad0ef793cd9447"
   ]
 }

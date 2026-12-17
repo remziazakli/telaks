@@ -231,7 +231,7 @@ function library(){
 on('library',library)
 on('about',()=>$('info').showModal());on('closeinfo',()=>$('info').close())
 on('help',()=>{
- openBox('TELAKS nasıl kullanılır?', '<details open><summary>Metin ve okunuş</summary><p>Yeni metin ile İngilizce veya Almanca metnini yapıştır ya da Word veya TXT dosyası seç. Dil düğmeleri o dilde açtığın son metne geçer. Uzun cümleler bölümlere ayrılır.</p><p>Bir kelimeye dokunarak sadece o kelimenin yazımı ile okunuşunu değiştir. Tekrar dokunarak geri al. Bilgisayarda imleci üzerinde bekletirsen fonetik yazımını da görürsün.</p><p>Çerçevedeki kelimeleri birlikte oku. Örneğin <b>in C → in sii</b>. <b>/</b> kısa durak, <b>//</b> bölüm sonu. Bunlar otomatik önerilerdir. Ayarlardan vurguyu açabilirsin.</p></details><details><summary>Türkçe işaretler ve ses</summary><p>Okunuşlar yaklaşık bir rehberdir. Çift ünlüyü uzat. İngilizce <b>book</b> kısa “buk”, <b>food</b> uzun “fuud” olur. “th” için dil ucunu dişlerine yaklaştır, “w” için dudaklarını yuvarla. Almanca “ich”teki h sesini dilinin ortasını damağına yaklaştırarak çıkar. Özel adları, sayıları ve bağlama göre değişen sözcükleri Dinle ile kontrol et.</p><p>İngilizce okunuşlarda Britanya’nın Received Pronunciation (RP) modeli kullanılır. Dinle, cihazındaki yerel en-GB veya de-DE sesini kullanır. Uygun ses yoksa yerleşik eSpeak NG devreye girer.</p></details><details><summary>Prova ve kayıt</summary><p>Oynat, tahmini okuma hızına göre metni ilerletir. Hızı ayarlayabilir veya oklarla kendin geçebilirsin. Kamera açılınca yazı üstte görünür. Kaydet, seçili bölümden itibaren video ve ses alır. Yazılar videoya girmez. Metin bitince Durdur’a bas. Oynatmayı duraklatmak video kaydını durdurmaz.</p><p>Videolar bu tarayıcıda saklanır. Kaybetmemek için indir. Sesli prova isteğe bağlıdır ve tarayıcının çevrimiçi ses tanımasını kullanabilir.</p></details><details><summary>Klavye</summary><p>Boşluk · Başlat veya duraklat<br>← → · Bölüm değiştir<br>F · Tam ekran<br>Esc · Tam ekrandan çık</p></details><button id="more">Lisanslar</button>')
+ openBox('TELAKS nasıl kullanılır?', '<details open><summary>Metin ve okunuş</summary><p>Yeni metin ile İngilizce veya Almanca metnini yapıştır ya da Word veya TXT dosyası seç. Dil düğmeleri o dilde açtığın son metne geçer. Uzun cümleler bölümlere ayrılır.</p><p>Bir kelimeye dokunarak sadece o kelimenin yazımı ile okunuşunu değiştir. Tekrar dokunarak geri al. Bilgisayarda imleci üzerinde bekletirsen fonetik yazımını da görürsün.</p><p>Çerçevedeki kelimeleri birlikte oku. Örneğin <b>in C → in sii</b>. <b>/</b> kısa durak, <b>//</b> bölüm sonu. Bunlar otomatik önerilerdir. Ayarlardan vurguyu açabilirsin.</p></details><details><summary>Türkçe işaretler ve ses</summary><p>Okunuşlar yaklaşık bir rehberdir. Çift ünlüyü uzat. İngilizce <b>book</b> kısa “buk”, <b>food</b> uzun “fuud” olur. “th” için dil ucunu dişlerine yaklaştır, “w” için dudaklarını yuvarla. Almanca “ich”teki h sesini dilinin ortasını damağına yaklaştırarak çıkar. Özel adları, sayıları ve bağlama göre değişen sözcükleri Dinle ile kontrol et.</p><p>İngilizce okunuşlarda Britanya’nın Received Pronunciation (RP) modeli kullanılır. Dinle, cihazındaki yerel en-GB veya de-DE sesini kullanır. Uygun ses yoksa yerleşik eSpeak NG devreye girer.</p></details><details><summary>Prova ve kayıt</summary><p>Oynat, tahmini okuma hızına göre metni ilerletir. Hızı ayarlayabilir veya oklarla kendin geçebilirsin. Kamera açılınca yazı üstte görünür. Kaydet, seçili bölümden itibaren video ve ses alır. Yazılar videoya girmez. Metin bitince Durdur’a bas. Oynatmayı duraklatmak video kaydını durdurmaz.</p><p>Videolar bu tarayıcıda saklanır. Kaybetmemek için indir. AI Telaffuz bölümünde önce modeli yükle. Metni sesli oku ve Puanla’ya dokun. Renkli kelimelerin ayrıntılarında doğru okunuşu dinleyebilirsin. Öneriler otomatiktir. Ses cihazından çıkmaz.</p></details><details><summary>Klavye</summary><p>Boşluk · Başlat veya duraklat<br>← → · Bölüm değiştir<br>F · Tam ekran<br>Esc · Tam ekrandan çık</p></details><button id="more">Lisanslar</button>')
  on('more',()=>$('info').showModal())
 })
 document.addEventListener('fullscreenchange',()=>{
@@ -352,32 +352,6 @@ window.addEventListener('beforeunload',e=>{if(recording){e.preventDefault();e.re
 window.addEventListener('pagehide',()=>{stopCamera();silence()})
 
 
-function compare(text,heard){
- let norm=w=>w.toLocaleLowerCase(lang).replaceAll('’',"'")
- let a=text.match(tokenRE)||[],b=heard.match(tokenRE)||[]
- let d=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0))
- for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=norm(a[i-1])===norm(b[j-1])?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1])
- let hits=new Set(),i=a.length,j=b.length
- while(i&&j){
-  if(norm(a[i-1])===norm(b[j-1])){hits.add(--i);j--}
-  else if(d[i-1][j]>d[i][j-1])i--;else j--
- }
- return '<h2>'+hits.size+' / '+a.length+' kelime eşleşti</h2><p>'+a.map((w,i)=>'<b class="'+(hits.has(i)?'hit':'miss')+'">'+esc(w)+'</b>').join(' ')+'</p><p>Duyulan metin · '+esc(heard)+'</p>'
-}
-on('practice',()=>{
- let SR=window.SpeechRecognition||window.webkitSpeechRecognition
- openBox('Sesli prova','<h2>'+esc(lines[idx])+'</h2><p>Tarayıcının duyduğu kelimeleri metinle karşılaştırır. Eşleşme, aksan veya telaffuz puanı vermez. Sesin, tarayıcının tanıma hizmetine gönderilebilir.</p><div id="result" role="status"></div>'+(SR?'<button id="try" class="primary">@mic@ Dinlemeyi başlat</button>':'<p>Bu tarayıcı ses tanımayı desteklemiyor. Chrome ile deneyebilirsin.</p>'))
- if(!SR)return
- on('try',()=>{
-  let r=practiceSession=new SR()
-  r.lang=lang==='en'?'en-GB':'de-DE'
-  $('try').disabled=true;$('result').textContent='Dinleniyor…'
-  r.onresult=e=>{if(practiceSession===r)$('result').innerHTML=compare(lines[idx],e.results[0][0].transcript)}
-  r.onerror=e=>{if(practiceSession===r)$('result').textContent=e.error==='not-allowed'?'Mikrofon izni verilmedi.':'Konuşma algılanmadı veya ses hizmetine erişilemedi.'}
-  r.onend=()=>{if(practiceSession===r){$('try').disabled=false;if($('result').textContent==='Dinleniyor…')$('result').textContent='Ses algılanmadı.'}}
-  try{r.start()}catch{r.onerror({});r.onend()}
- })
-})
 document.addEventListener('keydown',e=>{
  if($('modal').open||$('info').open||e.ctrlKey||e.altKey||e.metaKey||!doc)return
  if(e.key==='Escape'&&!recording)focusMode(false)

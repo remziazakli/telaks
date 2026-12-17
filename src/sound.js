@@ -30,7 +30,7 @@ function renderSound(raw){
   }
  }
  const tidy=v=>v.replace(/ng([gk])/g,'n$1').replace(/tş/g,'ç')
- return {tr:tidy(result).trim(),stress:nuclei>1&&stress>=0?tidy(result.slice(0,stress)).length:-1,len,ipa:raw.replaceAll('_','')}
+ return {tr:tidy(result).trim(),stress:nuclei>1&&stress>=0?tidy(result.slice(0,stress)).length:-1,len,raw,ipa:raw.replaceAll('_','')}
 }
 const memo=new Map()
 function sound(word){
@@ -51,7 +51,7 @@ function analyse(line){
   let m=tokens[i],w=m[0],end=m.index+w.length,next=tokens[i+1]
   let a=fit&&full[i].replace(/_/g,'')?renderSound(full[i]):sound(w)
   if(!a.tr||w.length>48)a=sound(w)
-  if(lang==='en'&&w==='a'&&tokens.length>1)a={tr:'ı',ipa:'ə',stress:-1,len:1}
+  if(lang==='en'&&w==='a'&&tokens.length>1)a={tr:'ı',raw:'ə',ipa:'ə',stress:-1,len:1}
   let rest=line.slice(end,next?.index??line.length)
   parts.push({...a,w,before:i?'':line.slice(0,m.index),after:rest.trimEnd(),key:w.toLowerCase(),pause:/[,;:–—]/.test(rest)?1:0})
  }
@@ -92,7 +92,7 @@ function silence(){
  $('listen').innerHTML='@volume-2@ Dinle'
  $('listen').classList.remove('on')
 }
-async function hear(text){
+async function hear(text,rate=settings.speed){
  if(recording)return
  let was=src||spoken
  silence();stopPlay()
@@ -108,7 +108,7 @@ async function hear(text){
    await ctx.resume()
    if(seq!==voiceToken)return
    let chunks=[],size=0
-   voice.set_rate(Math.round(144*settings.speed))
+   voice.set_rate(Math.round(144*rate))
    voice.synthesize(text.replace(/[\[\]<>]/g,''),(samples)=>{chunks.push(samples);size+=samples.length;return false})
    if(!size)throw Error()
    let buffer=ctx.createBuffer(1,size,voice.get_samplerate()),p=0
@@ -120,7 +120,7 @@ async function hear(text){
  let local=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.replace('_','-').toLowerCase()===locale.toLowerCase())
  if(local){
   let u=spoken=new SpeechSynthesisUtterance(text)
-  u.voice=local;u.lang=locale;u.rate=settings.speed*.9;u.onend=done;u.onerror=offline
+  u.voice=local;u.lang=locale;u.rate=rate*.9;u.onend=done;u.onerror=offline
   speechSynthesis.speak(u)
  }else await offline()
 }

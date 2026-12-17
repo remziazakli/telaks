@@ -75,7 +75,7 @@ async function suite(edge){
  assert((await p.locator('#sounds u').count())>0)
  assert((await get('speed')).includes('1,25'))
  log('PASS DOCX/TXT input, library and settings')
- assert(await ev('compare("Thank you very much","thank very much").includes("3 / 4")'))
+
  await click('practice');await click('close')
  await click('camera');await wait('!!stream && $("feed").videoWidth>0')
  await p.screenshot({path:'test/camera.png'})

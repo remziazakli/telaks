@@ -25,10 +25,10 @@
 <div class="player"><button id="prev" title="Önceki cümle">@skip-back@</button><button id="play" title="Provayı başlat">@play@</button><button id="next" title="Sonraki cümle">@skip-forward@</button></div>
 <div class="right"><button id="camera" title="Kamerayı aç">@video@ <span>Kamera</span></button><button id="record"><i></i> Kaydet</button></div>
 </div></section>
-<div class="flow"><h2>Metin akışı <span id="n"></span></h2><div class="right"><button id="groups" title="Birlikte okunacak sözcükler">@group@ Kelime grupları</button><button id="pauses" title="Kısa ve uzun duraklar"><b>//</b> Duraklar</button><button id="practice" title="Söylediğin kelimeleri kontrol et">@mic@ Sesli prova</button></div></div>
+<div class="flow"><h2>Metin akışı <span id="n"></span></h2><div class="right"><button id="groups" title="Birlikte okunacak sözcükler">@group@ Kelime grupları</button><button id="pauses" title="Kısa ve uzun duraklar"><b>//</b> Duraklar</button><button id="practice" title="Telaffuzunu 100 üzerinden puanla">@audio-lines@ AI Telaffuz</button></div></div>
 <div id="lines"></div>
-<footer><span>TELAKS · 1.0</span><button id="about">Hakkında ve lisanslar</button></footer>
+<footer><span>TELAKS · 1.1</span><button id="about">Hakkında ve lisanslar</button></footer>
 </main>
 <dialog id="modal"><div class="dialoghead"><h2 id="dialogtitle"></h2><button id="close" title="Kapat">@x@</button></div><div id="content"></div></dialog>
-<dialog id="info"><div class="dialoghead"><h2>TELAKS · 1.0</h2><button id="closeinfo" title="Kapat">@x@</button></div><p>Ses ve telaffuz motoru eSpeak NG. Yalnızca Britanya İngilizcesi (RP) ve Almanca verileri paketlendi. TELAKS kodu GPL-3.0 lisansıyla sunulur. Yazı tipi Manrope, simgeler Lucide, Word dosyası işleme fflate.</p><a href="https://github.com/remziazakli/telaks" target="_blank" rel="noopener">Kaynak kodu</a><br><br>~licenses~</dialog>
-<div id="notice" role="status" hidden></div><noscript>TELAKS için JavaScript'i etkinleştirin.</noscript><script>~code~</script></body></html>
+<dialog id="info"><div class="dialoghead"><h2>TELAKS · 1.1</h2><button id="closeinfo" title="Kapat">@x@</button></div><p>Ses ve telaffuz motoru eSpeak NG. Yalnızca Britanya İngilizcesi (RP) ve Almanca verileri paketlendi. TELAKS kodu GPL-3.0 lisansıyla sunulur. Yazı tipi Manrope, simgeler Lucide, Word dosyası işleme fflate. Ses analizi ONNX Runtime Web ve <a target="_blank" rel="noopener" href="https://huggingface.co/qnighy/wav2vec2-xlsr-53-espeak-cv-ft-ONNX">Wav2Vec2 XLSR-53 Q4</a> ile cihazında çalışır. Model Apache-2.0 lisanslıdır.</p><a href="https://github.com/remziazakli/telaks" target="_blank" rel="noopener">Kaynak kodu</a><br><br>~licenses~</dialog>
+<div id="notice" role="status" hidden></div>~ai~<noscript>TELAKS için JavaScript'i etkinleştirin.</noscript><script>~code~</script></body></html>

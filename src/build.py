@@ -25,17 +25,27 @@ licenses=''
 for folder,title in [('engine','eSpeak NG · Echogarden Emscripten · GPL-3.0'),('icons','Lucide'),('fflate','fflate'),('manrope','Manrope')]:
  v=json.loads(read('vendor/'+folder+'/package.json'))['version']
  licenses+='<details><summary>'+title+' '+v+'</summary><pre>'+html.escape(read('vendor/'+folder+('/COPYING' if folder=='engine' else '/LICENSE')))+'</pre></details>'
-app=read('app.js')
+import gzip
+from html import escape
+licenses+='<details><summary>ONNX Runtime Web · MIT</summary><pre>'+escape(read('ort-LICENSE'))+'</pre></details>'
+app=read('app.js')+read('coach.js')+read('ai.js')
+vocab=json.loads(read('vocab.json'))
+worker=read('ai-worker.js').replace('~vocab~',json.dumps(sorted(vocab,key=vocab.get),ensure_ascii=False))
+runtime=read('vendor/ort/dist/ort.wasm.bundle.min.mjs')
+runtime=runtime.split('export{')[0].replace('import.meta.url','self.location.href')
+worker="const ortLib=(()=>{"+runtime+";return {InferenceSession:gs,Tensor:pe,env:Y}})();\n"+worker
+wasm=b64(gzip.compress(Path('vendor/ort/dist/ort-wasm-simd-threaded.wasm').read_bytes(),compresslevel=3,mtime=0))
+payload=''.join('<script id="'+name+'" type="application/octet-stream">'+data+'</script>' for name,data in [('aiCore',b64(worker.encode())),('aiWasm',wasm)])
 page=read('page.html')
 icons=''
-for icon in sorted(set(re.findall(r'@([a-z][-a-z0-9]+)@',page+app+read('sound.js')))):
+for icon in sorted(set(re.findall(r'@([a-z][-a-z0-9]*)@',page+app+read('sound.js')))):
  p=read('vendor/icons/icons/'+icon+'.svg')
  icons+='<symbol viewBox="0 0 24 24" id="i-'+icon+'">'+p.split('stroke-linejoin=')[1].split('>',1)[1].split('</svg>')[0]+'</symbol>'
 def markup(s):
- return re.sub(r'@([a-z][-a-z0-9]+)@',r'<svg class="ic" aria-hidden="true"><use href="#i-\1"/></svg>',s)
+ return re.sub(r'@([a-z][-a-z0-9]*)@',r'<svg class="ic" aria-hidden="true"><use href="#i-\1"/></svg>',s)
 code=read('vendor/fflate/umd/index.js')+'\n;\n'+js+markup(read('sound.js'))+markup(app)
 assert '</script' not in code.lower()
-out=markup(page).replace('~icons~',icons).replace('~style~',fonts+read('style.css')).replace('~licenses~',licenses).replace('~code~',code)
+out=markup(page).replace('~icons~',icons).replace('~style~',fonts+read('style.css')+read('ai.css')).replace('~licenses~',licenses).replace('~code~',code).replace('~ai~',payload)
 (dest/'index.html').write_bytes(out.encode())
 print(len(out),'characters')
 
