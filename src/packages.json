@@ -1,0 +1,18 @@
+{
+  "engine": [
+    "https://registry.npmjs.org/@echogarden/espeak-ng-emscripten/-/espeak-ng-emscripten-0.3.5.tgz",
+    "2336e49bb35671cc1bfff44a80ea75ff4936d52b4a3750c5227f8aec65355cdee7ea99928b86ec93fd2d614b2041bcac0b8195cab5689a93662c89d4fc1144f8"
+  ],
+  "fflate": [
+    "https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz",
+    "df5ccb8ce79426ab0fbc56de1f8d87b496d6b03d72ba8aa6c7caa406bdf8ac2ec56d66cdf11f30745c9da172dc4f6cccf8b8ce757671510e9eee572e6f9beea1"
+  ],
+  "icons": [
+    "https://registry.npmjs.org/lucide-static/-/lucide-static-1.94.0.tgz",
+    "83f059c20a8f6e83d9c2d7fb0942601c22bfff3041cd5078c5b15148112063abda7797c563e6248085af46db314079d6f103355a5024acbff00f8f3193c426b9"
+  ],
+  "manrope": [
+    "https://registry.npmjs.org/@fontsource-variable/manrope/-/manrope-5.3.2.tgz",
+    "8f96e43c825f7427702db7aac539fefde096100e4c6030b8ee7413408e7939a5d3e897e38de1d9a52905a55b045476990bd0d4eb74484d69f0d140e8ae8eab6b"
+  ]
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f8fc"><title>TELAKS · Telaffuz stüdyosu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%235e50eb' width='40' height='40' rx='12'/%3E%3Cpath stroke='white' stroke-width='4' stroke-linecap='round' d='M8 18v4m6-10v15m6-19v24m6-20v13m6-8v6' /%3E%3C/svg%3E">
+<style>~style~</style></head><body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">~icons~</svg>
+<header><nav><div class="brand"><svg width="37" height="37" viewBox="0 0 40 40"><rect fill="#6051ed" width="40" height="40" rx="12"/><path stroke="white" stroke-width="3.5" stroke-linecap="round" d="M8 18v4m6-10v15m6-19v24m6-20v13m6-8v6"/></svg>TELAKS</div>
+<div class="tabs"><button class="active" id="studio">@audio-lines@ Stüdyo</button><button id="library">@files@ Metinlerim</button><button id="records">@video@ Kayıtlarım</button></div>
+<div class="right"><button id="help" title="Kullanım kılavuzu">@circle-question-mark@ <span>Yardım</span></button><button id="prefs" title="Ayarlar">@settings-2@</button></div>
+</nav></header>
+<main>
+<div class="top"><div class="doc"><button id="edit" title="Metni düzenle"><h1 id="heading">TELAKS</h1>@pencil@</button><div id="stats">Ses motoru hazırlanıyor…</div></div>
+<div class="right"><div class="languages"><button id="en" title="Britanya İngilizcesi · Received Pronunciation"><svg viewBox="0 0 60 36"><path fill="#123877" d="M0 0h60v36H0z"/><path stroke="white" stroke-width="8" d="m0 0 60 36M0 36 60 0"/><path stroke="#dc2541" stroke-width="3.5" d="m0 0 60 36M0 36 60 0"/><path stroke="white" stroke-width="13" d="M30 0v36M0 18h60"/><path stroke="#dc2541" stroke-width="7" d="M30 0v36M0 18h60"/></svg>İngilizce <small>UK</small></button><button id="de"><svg viewBox="0 0 60 36"><path d="M0 0h60v12H0z"/><path fill="#e23134" d="M0 12h60v12H0z"/><path fill="#ffc832" d="M0 24h60v12H0z"/></svg>Almanca</button></div>
+<button class="primary" id="new">@plus@ Yeni metin</button></div></div>
+<section id="stage">
+<div class="screen" id="screen">
+<video id="feed" playsinline muted autoplay hidden></video>
+<svg id="waves" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wave"><stop stop-color="#9581ff"/><stop offset=".27" stop-color="#6c50ff"/><stop offset=".52" stop-color="#494de8"/><stop offset=".8" stop-color="#638cff"/><stop offset="1" stop-color="#b198ff"/></linearGradient></defs><g id="ribbons" fill="none" stroke="url(#wave)"></g></svg>
+<div class="toolbar"><span id="position"></span><div class="modes"><button id="original">Orijinal</button><button id="dual">İkisi</button><button id="reading">Okunuş</button></div><div class="right"><button id="font" title="Yazı boyutu ve genişlik">Aa</button><button id="expand" title="Tam ekran">@maximize@</button></div></div>
+<div id="prompt"><div id="words"></div><div id="sounds"></div></div>
+<div id="count" hidden></div>
+<div id="meter"><span id="elapsed">0:00</span><input type="range" id="seek" aria-label="Metinde ilerle" min="0" max="1000" value="0"><span id="length"></span></div>
+</div>
+<div class="transport">
+<div><button id="listen" title="Cümleyi dinle">@volume-2@ Dinle</button><button id="speed" title="Okuma ve ses hızı">1× @chevron-down@</button></div>
+<div class="player"><button id="prev" title="Önceki cümle">@skip-back@</button><button id="play" title="Provayı başlat">@play@</button><button id="next" title="Sonraki cümle">@skip-forward@</button></div>
+<div class="right"><button id="camera" title="Kamerayı aç">@video@ <span>Kamera</span></button><button id="record"><i></i> Kaydet</button></div>
+</div></section>
+<div class="flow"><h2>Metin akışı <span id="n"></span></h2><div class="right"><button id="groups" title="Birlikte okunacak sözcükler">@group@ Kelime grupları</button><button id="pauses" title="Kısa ve uzun duraklar"><b>//</b> Duraklar</button><button id="practice" title="Söylediğin kelimeleri kontrol et">@mic@ Sesli prova</button></div></div>
+<div id="lines"></div>
+<footer><span>TELAKS · 1.0</span><button id="about">Hakkında ve lisanslar</button></footer>
+</main>
+<dialog id="modal"><div class="dialoghead"><h2 id="dialogtitle"></h2><button id="close" title="Kapat">@x@</button></div><div id="content"></div></dialog>
+<dialog id="info"><div class="dialoghead"><h2>TELAKS · 1.0</h2><button id="closeinfo" title="Kapat">@x@</button></div><p>Ses ve telaffuz motoru eSpeak NG. Yalnızca Britanya İngilizcesi (RP) ve Almanca verileri paketlendi. TELAKS kodu GPL-3.0 lisansıyla sunulur. Yazı tipi Manrope, simgeler Lucide, Word dosyası işleme fflate.</p><a href="https://github.com/remziazakli/telaks" target="_blank" rel="noopener">Kaynak kodu</a><br><br>~licenses~</dialog>
+<div id="notice" role="status" hidden></div><noscript>TELAKS için JavaScript'i etkinleştirin.</noscript><script>~code~</script></body></html>
